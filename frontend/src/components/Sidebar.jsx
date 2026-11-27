@@ -1,92 +1,80 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 
+// Left menu. Uses theme colours only, so it follows light / dark mode.
+const icon = (d) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+)
+const ICONS = {
+  dashboard: icon(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>),
+  questions: icon(<><path d="M9 6h12M9 12h12M9 18h12" /><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" /></>),
+  progress: icon(<><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></>),
+  profile: icon(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>),
+}
 const LINKS = [
-  { to: '/', label: 'Dashboard', icon: GridIcon },
-  { to: '/questions', label: 'Questions', icon: ListIcon },
-  { to: '/progress', label: 'Progress', icon: ChartIcon },
-  { to: '/profile', label: 'Profile', icon: UserIcon },
+  { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
+  { to: '/questions', label: 'Questions', icon: 'questions' },
+  { to: '/progress', label: 'Progress', icon: 'progress' },
+  { to: '/profile', label: 'Profile', icon: 'profile' },
 ]
 
 export default function Sidebar() {
   const { user, logout } = useAuth()
-  return (
-    <aside className="w-56 shrink-0 border-r border-base-border bg-base-raised flex flex-col">
-      <div className="px-5 py-5 flex items-center gap-2">
-        <span className="w-7 h-7 rounded-md bg-accent flex items-center justify-center text-white font-mono font-bold text-sm">
-          {'{}'}
-        </span>
-        <span className="text-ink font-semibold tracking-tight">LeetTrack</span>
-      </div>
+  const name = user?.username || user?.name || ''
+  const shown = name ? name.charAt(0).toUpperCase() + name.slice(1) : ''
 
-      <nav className="flex-1 px-3 py-2 flex flex-col gap-1">
-        {LINKS.map(({ to, label, icon: Icon }) => (
+  return (
+    <>
+      <aside className="hidden md:flex w-56 shrink-0 flex-col sticky top-0 h-screen bg-base-card border-r border-base-border">
+        <div className="flex items-center gap-2.5 px-4 py-4">
+          <span className="grid place-items-center w-7 h-7 rounded-lg bg-accent text-white text-xs font-bold">{'{}'}</span>
+          <span className="font-semibold text-ink">LeetTrack</span>
+        </div>
+        <nav className="flex-1 px-2 pt-2 space-y-1">
+          {LINKS.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              className={({ isActive }) =>
+                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ' +
+                (isActive
+                  ? 'bg-accent-muted text-accent font-medium'
+                  : 'text-ink-muted hover:text-ink hover:bg-base')
+              }
+            >
+              {ICONS[l.icon]}
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="border-t border-base-border px-4 py-4 text-sm">
+          <p className="text-ink-faint text-xs">Signed in as</p>
+          <p className="text-ink font-medium mt-0.5 truncate">{shown}</p>
+          <button type="button" onClick={logout} className="mt-3 text-xs text-ink-muted underline hover:text-ink">
+            Log out
+          </button>
+        </div>
+      </aside>
+
+      {/* phone: bottom bar */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 flex bg-base-card border-t border-base-border">
+        {LINKS.map((l) => (
           <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
+            key={l.to}
+            to={l.to}
+            end={l.end}
             className={({ isActive }) =>
-              `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
-                isActive
-                  ? 'bg-accent-muted text-accent'
-                  : 'text-ink-muted hover:text-ink hover:bg-base-card'
-              }`
+              'flex-1 flex flex-col items-center gap-0.5 py-2 text-[11px] ' +
+              (isActive ? 'text-accent' : 'text-ink-muted')
             }
           >
-            <Icon />
-            {label}
+            {ICONS[l.icon]}
+            {l.label}
           </NavLink>
         ))}
       </nav>
-
-      <div className="px-5 py-4 border-t border-base-border">
-        <p className="text-xs text-ink-faint">Signed in as</p>
-        <p className="text-sm text-ink truncate mb-2">{user?.username}</p>
-        <button
-          type="button"
-          onClick={logout}
-          className="text-xs text-ink-muted hover:text-ink underline"
-        >
-          Log out
-        </button>
-      </div>
-    </aside>
-  )
-}
-
-function GridIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
-      <rect x="9" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
-      <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
-      <rect x="9" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" strokeWidth="1.3" />
-    </svg>
-  )
-}
-function ListIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <path d="M5 3.5h9M5 8h9M5 12.5h9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-      <circle cx="2" cy="3.5" r="1" fill="currentColor" />
-      <circle cx="2" cy="8" r="1" fill="currentColor" />
-      <circle cx="2" cy="12.5" r="1" fill="currentColor" />
-    </svg>
-  )
-}
-function ChartIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <path d="M2 14V2M2 14h12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M4.5 11V8M8 11V5M11.5 11V6.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  )
-}
-function UserIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <circle cx="8" cy="5.5" r="2.75" stroke="currentColor" strokeWidth="1.3" />
-      <path d="M2.5 14c.8-2.8 3-4.2 5.5-4.2s4.7 1.4 5.5 4.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
+    </>
   )
 }

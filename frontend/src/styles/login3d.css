@@ -29,7 +29,7 @@
     justify-content: flex-start;
     gap: 3.5rem;
     background: transparent;
-    border-right: 1px solid rgb(var(--t-mist-rgb) / 0.22);
+    border-right: 0;
   }
 }
 
@@ -63,8 +63,8 @@
 }
 @media (min-width: 960px) {
   .s3-dolly {
-    left: 33%;
-    top: 70%;
+    left: 34%;
+    top: 71%;
   }
 }
 
@@ -189,54 +189,54 @@
 @property --c-top {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ffc45a;
+  initial-value: #f0a24a;
 }
 @property --c-top2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ffe08f;
+  initial-value: #f8cb8b;
 }
 @property --c-side {
   syntax: '<color>';
   inherits: true;
-  initial-value: #6b4310;
+  initial-value: #6b3d12;
 }
 @property --c-side2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: #d99a2b;
+  initial-value: #c4772a;
 }
 @property --c-glow {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(255, 196, 90, 0.4);
+  initial-value: rgba(240, 162, 74, 0.4);
 }
 
 .s3,
 .s3-hud {
-  --c-top: #ffc45a;
-  --c-top2: #ffe08f;
-  --c-side: #6b4310;
-  --c-side2: #d99a2b;
-  --c-glow: rgba(255, 196, 90, 0.4);
+  --c-top: #f0a24a;
+  --c-top2: #f8cb8b;
+  --c-side: #6b3d12;
+  --c-side2: #c4772a;
+  --c-glow: rgba(240, 162, 74, 0.4);
   transition: --c-top 0.7s ease, --c-top2 0.7s ease, --c-side 0.7s ease, --c-side2 0.7s ease,
     --c-glow 0.7s ease;
 }
 .s3[data-level='easy'],
 .s3-hud[data-level='easy'] {
-  --c-top: #52d9a0;
-  --c-top2: #8ff3c8;
-  --c-side: #14573c;
-  --c-side2: #34b583;
-  --c-glow: rgba(82, 217, 160, 0.4);
+  --c-top: #a9c27f;
+  --c-top2: #cfe0ae;
+  --c-side: #3f5226;
+  --c-side2: #7d9a52;
+  --c-glow: rgba(169, 194, 127, 0.4);
 }
 .s3[data-level='hard'],
 .s3-hud[data-level='hard'] {
-  --c-top: #ff7f8f;
-  --c-top2: #ffb6c0;
-  --c-side: #6b1c2a;
-  --c-side2: #d4506a;
-  --c-glow: rgba(255, 127, 143, 0.4);
+  --c-top: #e48a63;
+  --c-top2: #f3bb9c;
+  --c-side: #6e2f18;
+  --c-side2: #b95a35;
+  --c-glow: rgba(228, 138, 99, 0.4);
 }
 
 .s3-box {
@@ -246,7 +246,7 @@
 }
 /* a column is "on" when the chosen level revises on that day */
 .s3.is-ready .s3-box.is-on {
-  --h: calc(var(--t) * (0.6 + var(--k) * 0.85));
+  --h: calc(var(--t) * (0.5 + var(--k) * 0.6));
   background: var(--c-glow);
   border-color: var(--c-top);
 }

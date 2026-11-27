@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-27: Theme fixes
+- Sidebar and page header rebuilt with theme colours (they were hard-coded navy, so they stayed blue in dark mode and unreadable in light mode).
+- Login: removed the full-height divider line; 3D bars now use orange / sage / terracotta instead of green / pink; scene moved down and bars shortened so labels no longer cover the text.
+- Phone: menu is now a bottom bar.
+
 ## 2026-11-17: Light and dark theme, new colours
 - Light / dark switch on every page (round button, bottom-right) and in Profile > Appearance (Light, Dark, Device).
 - Choice is saved in the browser; before a choice is made the site follows the device setting.
